@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Echo Cave</title>
+<meta name="description" content="Listen to the crystals and play the tune back, or record your own. A memory and music game for ages 6 to 7, in Bulgarian and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a2a63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='55' rx='46' ry='40' fill='%23ffd23f'/%3E%3Ccircle cx='33' cy='45' r='14' fill='%23fff'/%3E%3Ccircle cx='67' cy='45' r='14' fill='%23fff'/%3E%3Ccircle cx='35' cy='46' r='8' fill='%234b2456'/%3E%3Ccircle cx='65' cy='46' r='8' fill='%234b2456'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--sky:#3a2a63}
+body,#title{background:radial-gradient(circle at 50% 60%,#7a55a8,#3a2a63 60%,#241845)}
+#title p{color:var(--cream)}#title{color:var(--ink)}
+#langs{background:#ffffff30}#langs button:not([aria-pressed=true]){color:var(--cream)}
+#stars svg{fill:#ffffff38}
+#stage{display:flex;flex-direction:column}
+#cave{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:1.5cqw;padding:0 2cqw;position:relative}
+#cave::before{content:"";position:absolute;inset:0 0 auto;height:24%;background:#241845;clip-path:polygon(0 0,100% 0,100% 45%,94% 90%,88% 40%,77% 70%,70% 25%,58% 60%,50% 20%,41% 75%,33% 30%,22% 95%,14% 35%,6% 75%,0 40%)}
+.gem{flex:0 1 190px;height:var(--h);min-width:0;position:relative;transition:transform .12s;z-index:1}
+.gem svg{width:100%;height:100%;overflow:visible}
+.gem path:first-child{fill:var(--g);stroke:#fff8;stroke-width:2}
+.gem.lit{transform:translateY(-4%) scale(1.06)}
+.gem.lit svg{filter:brightness(1.5) drop-shadow(0 0 22px var(--g))}
+.still .gem{cursor:default}.still .gem:not(.lit){filter:brightness(.72)}
+#desk{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px;background:#241845}
+#who{width:clamp(56px,15cqmin,92px)}
+#dots{display:flex;gap:7px;min-height:22px;flex-wrap:wrap;justify-content:center;max-width:44cqw;min-width:90px}
+#dots i{width:20px;height:20px;border-radius:50%;background:#ffffff35}#dots .on{background:var(--honey)}
+#rec{background:#fff8ee}#rec::before{content:"";width:34px;height:34px;border-radius:50%;background:#e8283c}
+#rec.on::before{border-radius:6px;animation:pulse .6s infinite}
+#again{background:var(--coral)}
+@media(max-width:560px){#who{display:none}#desk{gap:12px}#dots{max-width:26cqw}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <div id="cave"></div>
+  <div id="desk"><div id="who"></div><div id="dots"></div><button class="big" id="again"></button><button class="big" id="rec"></button><button class="big" id="mine"></button></div>
+</main>
+<script src="kit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
